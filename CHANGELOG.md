@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Security
+
+- Bump vite to 8.4.3 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+
 ### Fixed
 
 - `/health` liveness endpoint now returns an unconditional `200` instead of gating on request-scoped credentials. The Azure Container Apps liveness probe carries no credentials, so the credential gate introduced with the AsyncLocalStorage security fix (#40) made `/health` return `503`, causing ACA to crash-loop the container (ContainerBackOff). Credential state is still reported in the response body (`credentials.configured`), and the `/mcp` request-scoped credential isolation is unchanged.
